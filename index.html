@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme switcher</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- <link rel="stylesheet" href="style.css"> -->
+     <style>
+      
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #ffffff;
+  color: #333333;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.5s, color 0.5s;
+}
+body.darkmode {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+
+.toggle-switch {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 70px;
+  height: 35px;
+  border-radius: 50px;
+  background: #ddd;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  transition: background 0.3s ease;
+}
+
+
+.switch {
+  width: 25px;
+  height: 25px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease;
+}
+
+
+#theme-icon {
+  font-size: 14px;
+  color: #333;
+  transition: transform 0.4s ease;
+}
+
+body.darkmode .toggle-switch {
+  background: #da2222;
+}
+
+.moon-btn {
+  /* background: #333; */
+  color: #333;
+}
+
+body.darkmode .switch {
+  transform: translateX(35px);
+}
+
+body.darkmode #theme-icon {
+  color: #f0f0f0;
+  transform: rotate(360deg);
+}
+
+header, section {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+p {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+button {
+  margin: 10px 5px;
+  padding: 12px 25px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: 2px solid #1900ff;
+  background: transparent;
+  color: #2600ff;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #1900ff;
+  color: white;
+}
+
+.cta-button {
+  background-color: #2b00ff;
+  color: #121212;
+}
+
+.cta-button:hover {
+  background-color: #2b00ff;
+  border-color: #0d00ff;
+}
+     </style>
+</head>
+<body>
+   <header>
+   
+
+<button id="darkModeToggle" class="toggle-switch">
+  <div class="switch">
+    <i id="theme-icon" class="fas fa-sun"></i>
+  </div>
+</button>
+
+    <h1>Some random website</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam, nostrum dolores omnis reiciendis sunt labore! Veniam ipsa nisi laudantium incidunt temporibus error?</p>
+   <button class="cta-button">Go Premium</button>
+   <button>More Info</button>
+ </header>
+ <section>
+ <h2>About us</h2>
+ <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sed, autem?</p>
+ <button >Get in touch</button>
+ </section>
+ <script>
+  const toggleButton = document.getElementById('darkModeToggle');
+const themeIcon = document.getElementById('theme-icon');
+const body = document.body;
+
+
+if (localStorage.getItem("theme") === "dark") {
+  body.classList.add("darkmode");
+  themeIcon.classList.remove("fa-sun");
+  themeIcon.classList.add("fa-moon");
+}
+
+toggleButton.addEventListener('click', () => {
+  body.classList.toggle('darkmode');
+
+  if (body.classList.contains('darkmode')) {
+    themeIcon.classList.remove('fa-sun');
+    themeIcon.classList.add('fa-moon');
+    // themeIcon.classList.add("theme-icon");
+    localStorage.setItem("theme-icon", "dark");
+  } else {
+    themeIcon.classList.remove('fa-moon');
+    themeIcon.classList.add('fa-sun');
+    localStorage.setItem("theme-icon", "light");
+  }
+});
+
+ </script>
+</body>
+</html>
